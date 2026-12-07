@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>अपना लेडीज़ मसाज बिज़नेस</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#fff8ec;color:#222;line-height:1.6}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 90px}
+img{max-width:100%;height:auto;display:block;border-radius:12px;margin:14px auto}
+h1{font-size:28px;line-height:1.3;text-align:center;margin:16px 0}
+h2{font-size:24px;line-height:1.35;margin:28px 0 12px;text-align:center}
+h3{font-size:20px;margin:18px 0 8px}
+p{margin:10px 0}
+ul{margin:10px 0 10px 20px}
+li{margin:6px 0}
+.top-banner{background:#ff2d55;color:#fff;text-align:center;font-weight:800;padding:10px 12px;font-size:15px;position:sticky;top:0;z-index:20}
+.hero{background:linear-gradient(180deg,#fff3d6,#ffe9a8);border-radius:16px;padding:20px 16px;margin:16px 0;text-align:center}
+.hero .sub{font-size:18px;font-weight:700}
+.price-box{background:#fff;border:2px dashed #ff9800;border-radius:14px;padding:16px;text-align:center;margin:16px 0}
+.price-now{font-size:42px;font-weight:900;color:#e91e63}
+.price-old{font-size:22px;color:#888;text-decoration:line-through;margin-left:10px}
+.off-badge{display:inline-block;background:#ff2d55;color:#fff;font-weight:800;padding:4px 12px;border-radius:20px;margin-top:6px;animation:pulse 1.6s infinite}
+@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.06)}100%{transform:scale(1)}}
+.meta-line{text-align:center;font-weight:700;margin:10px 0}
+/* Shining Buy Now buttons */
+.buy-btn{position:relative;overflow:hidden;display:block;width:100%;max-width:520px;margin:16px auto;padding:16px 20px;text-align:center;background:linear-gradient(90deg,#00c853,#00e676,#00c853);color:#fff!important;font-size:22px;font-weight:900;text-decoration:none;border-radius:50px;box-shadow:0 6px 18px rgba(0,200,83,.45);animation:pulse 1.8s infinite}
+.buy-btn::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg);animation:shine 2.2s infinite}
+@keyframes shine{0%{left:-80%}60%{left:130%}100%{left:130%}}
+.buy-btn.small{font-size:18px;padding:13px 16px}
+.card{background:#fff;border:1px solid #ffe0a3;border-radius:14px;padding:16px;margin:16px 0;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.pain-card{background:#fff3f3;border-left:5px solid #ff2d55}
+.green-check{color:#00a651;font-weight:700}
+.red-cross{color:#d32f2f;font-weight:700}
+.testimonial{background:#fff;border:1px solid #eee;border-radius:14px;padding:16px;margin:14px 0}
+.testimonial .stars{color:#ffb400;font-size:18px}
+.testimonial .name{font-weight:800}
+.testimonial .verified{color:#00a651;font-size:13px}
+.avatar{width:80px;height:80px;border-radius:50%;object-fit:cover;margin:10px 0}
+.quote{background:#f3f8ff;border-radius:14px;padding:18px;margin:16px 0;font-style:italic}
+.module{background:#eef7ff;border-radius:12px;padding:14px;margin:10px 0}
+.bonus{background:#fff7e6;border:1px solid #ffcc80;border-radius:12px;padding:14px;margin:10px 0}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+@media(max-width:520px){.two-col{grid-template-columns:1fr}h1{font-size:24px}h2{font-size:21px}}
+.countdown{display:flex;gap:10px;justify-content:center;margin:14px 0}
+.countdown div{background:#111;color:#fff;border-radius:10px;padding:12px 10px;text-align:center;min-width:78px}
+.countdown b{font-size:26px;display:block}
+.sold-bar{background:#eee;border-radius:20px;overflow:hidden;height:18px;margin:10px 0}
+.sold-fill{width:86%;background:linear-gradient(90deg,#ff9800,#ff2d55);height:100%}
+.faq details{background:#fff;border:1px solid #eee;border-radius:10px;padding:12px;margin:10px 0}
+.faq summary{font-weight:800;cursor:pointer}
+.fade{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.fade.visible{opacity:1;transform:none}
+.sticky-bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid #eee;padding:10px 12px;display:flex;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 -4px 16px rgba(0,0,0,.12)}
+.sticky-bar .p{font-weight:900}
+.sticky-bar .p s{color:#888;font-weight:400;font-size:13px}
+.sticky-bar .buy-btn{margin:0;max-width:220px;padding:12px 14px;font-size:17px}
+@media(min-width:769px){.sticky-bar{max-width:720px;margin:0 auto;left:50%;transform:translateX(-50%);border-radius:14px 14px 0 0}}
+.center{text-align:center}
+.small{font-size:13px;color:#666}
+</style>
+</head>
+<body>
+<div class="top-banner">50,000+ लोग सीख चुके हैं • अब ₹199 में join करो (Original price ₹1,999)</div>
+<div class="wrap">
+
+<section class="hero fade">
+<h1>Ladies अपने घर बुला रही हैं Male Massager को और Pay कर रही हैं ₹2000-₹5000 Per Session</h1>
+<p class="sub">(और तुम बस ₹15k की job में फंसे हो... क्यों?)</p>
+<img src="https://lpstudio-in.github.io/go/indexss_files/download-1-1024x687.webp" alt="Ladies Massage Business">
+</section>
+
+<section class="fade">
+<h2>क्या तुम भी ₹10k-₹15k में जी रहे हो? घर का खर्चा भी मुश्किल से चलता है?</h2>
+<p class="center"><strong>तो सुनो... एक ऐसा काम है जो:</strong></p>
+<ul>
+<li>शुरू करने में ₹0 investment</li>
+<li>सीखने में 2 हफ्ते</li>
+<li>कमाने में ₹40k-₹60k/month</li>
+<li>और सबसे important... मज़े वाला काम है!</li>
+</ul>
+<div class="price-box">
+<span class="price-now">₹199</span><span class="price-old">₹1999</span><br>
+<span class="off-badge">90% off</span>
+<p class="meta-line">📄 4 PDFs | 📄 150+ Pages | 🌐 English / हिंदी | 40,210+ ⭐⭐⭐⭐⭐ Reviews</p>
+<!-- BUY LINK PLACEHOLDER - user will provide link later -->
+<a class="buy-btn" href="#" data-buy-link="REPLACE_BUY_LINK">BUY NOW — ₹199 में लो 🔥</a>
+</div>
+</section>
+
+<section class="fade">
+<h2>क्या तुम्हारी भी यही हालत है?</h2>
+<div class="card pain-card">
+<img src="https://lpstudio-in.github.io/go/indexss_files/ChatGPT-Image-Feb-4-2026-12_25_02-PM-1024x683.webp" alt="Paise khatm">
+<h3>💸 हर महीने पैसे खत्म</h3>
+<p>Salary आते ही खत्म, कोई savings नहीं, emergency में loan लेना पड़ता है</p>
+</div>
+<div class="card pain-card">
+<img src="https://lpstudio-in.github.io/go/indexss_files/ChatGPT-Image-Feb-4-2026-12_34_07-PM-1024x683.webp" alt="Ghar me izzat nahi">
+<h3>😔 घर में कोई इज्जत नहीं</h3>
+<p>Papa हमेशा टेंशन में, Mummy दुखी रहती है, रिश्तेदार पूछते रहते "क्या करते हो?"</p>
+</div>
+<div class="card pain-card">
+<img src="https://lpstudio-in.github.io/go/indexss_files/ChatGPT-Image-Feb-4-2026-12_38_04-PM-1024x683.webp" alt="Boring job">
+<h3>💼 Boring job में फंसे हो</h3>
+<p>रोज़ Boss की डांट, Salary नहीं बढ़ती, रोज़ same routine, कोई मज़ा नहीं</p>
+</div>
+<div class="card pain-card">
+<img src="https://lpstudio-in.github.io/go/indexss_files/ChatGPT-Image-Feb-4-2026-12_44_11-PM-1024x683.webp" alt="Doston se peeche">
+<h3>😟 दोस्तों से पीछे रह गए हो</h3>
+<p>वो Car में घूमते हैं, तुम bus में, वो अपनी girlfriend के साथ घूम रहे, तुम अकेले हो</p>
+</div>
+</section>
+
+<section class="fade center">
+<h2>3 महीने में... तुम्हारी ज़िन्दगी पूरी तरह बदल सकती है। 🔥</h2>
+<img src="https://lpstudio-in.github.io/go/indexss_files/download-3-1024x687.webp" alt="Zindagi badlo">
+<p><strong>50,000+ लोगों ने अपनी ज़िन्दगी बदली है। अब तुम्हारी बारी। 🚀🚀</strong></p>
+</section>
+
+<section class="fade">
+<h2>Imagine करो... 🌟</h2>
+<p>📱 सुबह 10 बजे उठते हो (No 7 AM alarm!)</p>
+<p>WhatsApp पे देखते हो:</p>
+<p><em><strong>Bhaiya 12 बजे free हो? 1 घंटा फुल बॉडी मसाज चाहिए, ₹3000 दूंगी। 😉</strong></em></p>
+<p>🏠 बड़ा सा घर। Full AC Room। और एक सुन्दर लेडी सामने होगी</p>
+<p>Full Body massage देते हो। वो बहुत ही ख़ुश हो जाती है। उसे बहुत मज़ा आता है। 😍😍</p>
+<p><strong>₹3000 cash हाथ में। 💵 ऊपर से मज़ा भी।</strong></p>
+<p>🍕 फिर घर जाके Lunch करते हो। Rest करते हो।</p>
+<p>शाम को फिर दूसरी लेडी का call: ₹2500 दूंगी</p>
+<p><em><strong>Bhaiya 5 बजे आ सकते हो? Neck pain है, मसाज चाहिए।</strong></em></p>
+<p>🌙 Dinner के वक्त</p>
+<p>घर पहुंचते हो। ₹5500 आज की कमाई। Mummy को देते हो। उनको इतना खुश देखते हो। 😊</p>
+<p><strong>यही तो चाहिए था ना? यह बिलकुल सच हो सकता है।</strong></p>
+<!-- BUY LINK PLACEHOLDER - user will provide link later -->
+<a class="buy-btn" href="#" data-buy-link="REPLACE_BUY_LINK">Get Your Copy Now — ₹199</a>
+</section>
+
+<section class="fade">
+<h2>तो क्या है ये Secret? 🤔</h2>
+<img src="https://lpstudio-in.github.io/go/indexss_files/download-4.webp" alt="Secret">
+<div class="card">
+<h3>🏠 Home Service Model</h3>
+<ul>
+<li>✅ महिलाएं तनाव, पेन relief के लिए मसाज चाहती हैं</li>
+<li>✅ स्पा महंगे हैं - होम सर्विस की डिमांड बढ़ रही है</li>
+<li>✅ आप अपने एरिया में यह सर्विस शुरू कर सकते हैं</li>
+<li>✅ नो इन्वेस्टमेंट, नो ऑफिस, नो बॉस</li>
+<li>✅ ₹40k-₹60k/महीना कमा सकते हैं</li>
+</ul>
+</div>
+<img src="https://lpstudio-in.github.io/go/indexss_files/download-6-1024x687.webp" alt="Ebook guide">
+</section>
+
+<section class="fade">
+<h2>📚 इस ई-बुक में क्या मिलेगा?</h2>
+<ul>
+<li>✅ Digital PDF Guide (150+ pages)</li>
+<li>✅ बिज़नेस की शुरुआत कैसे करें?</li>
+<li>✅ सही ग्राहकों को कैसे पहचानें?</li>
+<li>✅ ग्राहकों तक कैसे पहुंचें?</li>
+<li>✅ पूरी सर्विस प्रोसेस का स्टेप-बाय-स्टेप गाइड</li>
+</ul>
+<img src="https://lpstudio-in.github.io/go/indexss_files/download-7-1024x687.webp" alt="Location">
+<h3>📍 लोकेशन की चिंता न करें</h3>
+<ul>
+<li>✅ ग्राहक आपके आसपास ही मिल जाएंगे</li>
+<li>✅ हर एरिया में महिलाएं मसाज चाहती हैं</li>
+<li>✅ छोटा शहर हो या बड़ा - डिमांड हर जगह है</li>
+<li>✅ अपनी सोसाइटी, बिल्डिंग से शुरू करो</li>
+<li>✅ धीरे-धीरे एरिया बढ़ाते जाओ</li>
+</ul>
+<img src="https://lpstudio-in.github.io/go/indexss_files/download-8-1024x687.webp" alt="Perfect for you">
+<h3>🎯 क्यों यह आपके लिए परफेक्ट है?</h3>
+<ul>
+<li>✅ कोई बड़ा निवेश नहीं</li>
+<li>✅ कोई ऑफिस/दुकान की जरूरत नहीं</li>
+<li>✅ कोई बॉस नहीं - अपने मालिक खुद</li>
+<li>✅ कोई डिग्री/एक्सपीरियंस नहीं चाहिए</li>
+<li>✅ पार्ट-टाइम या फुल-टाइम - तुम्हारी choice</li>
+</ul>
+</section>
+
+<section class="fade">
+<h2>Already trusted by 50,000+ People! ✨</h2>
+<p class="center">मेरे जैसे लोगों ने किया... तुम भी कर सकते हो!</p>
+<p class="center">हमारे स्टूडेंट्स की असली कहानियां - कैसे बदली उनकी ज़िन्दगी। 🎯</p>
+
+<div class="testimonial">
+<p class="name">Amit S. <span class="verified">✔ Verified Buyer</span></p>
+<p class="stars">★★★★★</p><p class="small">May 2, 2025</p>
+<p>1 साल से बेरोजगार था। हर जगह rejection। Confidence टूट गया था। Papa disappointed। Mummy रोती थीं। Friend ने यह गाइड recommend की। बोला "₹199 ही तो हैं, try कर।" Best decision ever! 💯 2 महीने में setup हो गया। अब 10+ clients हैं। ₹50k+ monthly आ रहा है। Papa अब गर्व से बताते हैं - "मेरा बेटा अपना बिजनेस करता है।" 🙏❤️</p>
+<p class="small">Product: <strong>Male Therapist Business Ebook</strong></p>
+</div>
+
+<div class="testimonial">
+<p class="name">Rohit K. <span class="verified">✔ Verified Buyer</span></p>
+<p class="stars">★★★★★</p><p class="small">April 18, 2025</p>
+<p>मैं ₹12k की जॉब में था। रोज़ बॉस की डांट। कोई रिस्पेक्ट नहीं। Life में कोई एक्साइटमेंट नहीं। ₹199 रिस्क लिया। गाइड पढ़ी। 1 महीना प्रैक्टिस किया। पहली क्लाइंट - ₹800। फिर रेफरल से 2 और। अब 4 महीने हो गए। जॉब छोड़ दी। 9-12 रेगुलर क्लाइंट्स हैं। ₹48k-₹55k monthly। 💪 सबसे बड़ी बात - खुश हूं। Free हूं। अपना बॉस हूं।</p>
+<p class="small">Product: <strong>Male Therapist Business Ebook</strong></p>
+</div>
+
+<div class="testimonial">
+<p class="name">Sunil P. <span class="verified">✔ Verified Buyer</span></p>
+<p class="stars">★★★★☆</p><p class="small">March 29, 2025</p>
+<p>College में हूं, final year। Papa का प्रेशर था "पढ़ाई के साथ कुछ करो।" यह गाइड ली। सिर्फ Saturday-Sunday करता हूं। 3-4 क्लाइंट्स। ₹35k-₹40k महीने के। Pocket money के लिए अब Papa से नहीं मांगना पड़ता।</p>
+<p class="small">Product: <strong>Male Therapist Business Ebook</strong></p>
+</div>
+
+<div class="testimonial">
+<p class="name">Vikas T. <span class="verified">✔ Verified Buyer</span></p>
+<p class="stars">★★★★★</p><p class="small">April 7, 2025</p>
+<p>मैं छोटे शहर (नासिक) में हूं। सोचा था "यहां कौन लेगा मसाज?" मैं गलत था! 🤦‍♂️ गाइड में बताए तरीके से local Facebook group में post किया। 1 हफ्ते में 2 inquiries आईं। अब 5 महीने हो गए। Competition बिल्कुल नहीं। मैं ही हूं पूरे एरिया में। 7-8 रेगुलर clients। ₹35k-₹45k monthly कमाता हूँ।</p>
+<p class="small">Product: <strong>Male Therapist Business Ebook</strong></p>
+</div>
+
+<div class="testimonial">
+<p class="name">Manish R. <span class="verified">✔ Verified Buyer</span></p>
+<p class="stars">★★★★★</p><p class="small">May 6, 2025</p>
+<p>गाइड लेने के बस 2 हफ्ते बाद पहली क्लाइंट मिली। 😊 अब 3 महीने हो गए, 6 रेगुलर क्लाइंट्स हैं। मेरी जॉब चल रही है, वीकेंड में यह करता हूं। हर महीने ₹45k-₹50k एक्स्ट्रा आ रहे हैं। 💰 पापा को बताया तो पहले डर गए, फिर जब पैसे दिखाए तो बोले "बेटा सही किया।" 🙏</p>
+<p class="small">Product: <strong>Male Therapist Business Ebook</strong></p>
+</div>
+
+<div class="testimonial">
+<p class="name">Karan D. <span class="verified">✔ Verified Buyer</span></p>
+<p class="stars">★★★★☆</p><p class="small">April 25, 2025</p>
+<p>मेरी सबसे बड़ी achievement? पैसे नहीं - Papa की smile। 😊 पहली बार जब ₹5000 Papa को दिए - "Beta, तुमने खुद कमाए?" अब हर महीने ₹15k-₹20k घर देता हूं। बाकी मेरे खर्चे के। Papa अब सबको बताते हैं - "मेरे बेटे ने खुद का setup किया है।" यह feeling... priceless है। 🙏❤️ पैसे से ज्यादा - respect मिली। Thank you इस गाइड का! 💯</p>
+<p class="small">Product: <strong>Male Therapist Business Ebook</strong></p>
+</div>
+
+<div class="testimonial">
+<p class="name">Nitin J. <span class="verified">✔ Verified Buyer</span></p>
+<p class="stars">★★★★★</p><p class="small">May 10, 2025</p>
+<p>मैं बहुत छोटे शहर (औरंगाबाद) में रहता हूं। सोचा "यहां कौन जानता है massage के बारे में?" यहां competition zero है। मैं पहला हूं। 1-2 को service दी। उनको अच्छा लगा। 😊 उन्होंने word-of-mouth फैलाया। ₹40k-₹45k महीने के कमाता हूँ। छोटे शहर में यह बहुत है! 🙏❤️</p>
+<p class="small">Product: <strong>Male Therapist Business Ebook</strong></p>
+</div>
+
+<div class="testimonial">
+<p class="name">Anuj M. <span class="verified">✔ Verified Buyer</span></p>
+<p class="stars">★★★★★</p><p class="small">May 12, 2025</p>
+<p>मुझे बिल्कुल भरोसा नहीं था। "₹199 में क्या मिलेगा? Scam होगा।" बस curiosity में ले लिया। PDF खोली - 150+ pages! 📕 Photos, templates, scripts - सब detailed! 😳 Building की aunty को free service दी। Back pain relief मिला। उन्होंने ₹1500 दे दिए और 2 friends को refer किया। अब 2 week में 4 clients मिले। ₹20k कमा चुका हूँ। 🔥</p>
+<p class="small">Product: <strong>Male Therapist Business Ebook</strong></p>
+</div>
+
+<div class="quote">
+<img class="avatar" src="https://lpstudio-in.github.io/go/indexss_files/my_image1762836438-2025-11-11-04-47-20-100x100.webp" alt="Student">
+<p>"Bhai main security guard tha। ₹11,000 salary। रात की duty। कोई respect नहीं। Is guide se seekha। पहले apni building की aunties को free service। वो खुश हुईं। Refer kiya। अब 6 regular clients। Weekend par। ₹20,000-₹25,000 extra monthly। Security job bhi hai (safety के लिए)। But ab tension नहीं। Savings है। Confidence है।"</p>
+</div>
+<div class="quote">
+<img class="avatar" src="https://lpstudio-in.github.io/go/indexss_files/my_image1762836548-2025-11-11-04-49-9-100x100.webp" alt="Student">
+<p>"2 mahine tak ghar baitha tha। Interviews reject। Papa gussa। Mummy tension। ₹199 mein ye guide li। Socha kuch toh try karte hain। 2 hafte practice। Society mein flyers। WhatsApp status। Pehli client mili। ₹800। Haath kaanpe! 3 mahine mein... 12 regular clients। ₹45,000-₹50,000 monthly। Ab ghar mein respect। Apne paise। Apna kaam। Best feeling ever!"</p>
+</div>
+<div class="quote">
+<img class="avatar" src="https://lpstudio-in.github.io/go/indexss_files/my_image1762836500-2025-11-11-04-48-23-1-100x100.webp" alt="Student">
+<p>"Swiggy delivery karta tha। Dhoop, barish, traffic। ₹15,000 mahine ke। Body bhi kharab। Guide dekhi। Thoda hesitate kiya। But ₹199 tha toh risk le liya। 1 mahina practice। Upper-middle-class areas target किए। Premium positioning। Ab delivery chhod di। 8-10 premium clients। ₹1,200-₹1,500 per session। ₹60,000+ monthly। Same mehnat। 4X income। Better lifestyle।"</p>
+</div>
+</section>
+
+<section class="fade">
+<h2>50,000+ लोगों की Life बदली... अब तुम्हारी बारी है! 🚀</h2>
+<h2>₹199 में तुम्हें EXACTLY क्या मिलेगा?</h2>
+<img src="https://lpstudio-in.github.io/go/indexss_files/ChatGPT-Image-Feb-3-2026-03_23_44-PM-1024x683.webp" alt="Ladies Home Massage Complete Guide">
+<h3 class="center">Ladies Home Massage Complete Guide</h3>
+<p class="center"><strong>Hindi / English PDF &nbsp; Download</strong></p>
+<p class="center"><strong>150+ Pages with Pleasure Secrets</strong></p>
+
+<h3>📕 MODULES</h3>
+<div class="module"><strong>💆‍♀️ मॉड्यूल 1: प्रोफेशनल मसाज टेक्निक्स</strong><br>› स्टेप-बाय-स्टेप फोटोज़ के साथ<br>› बैक, नेक, शोल्डर, फुल बॉडी</div>
+<div class="module"><strong>🏠 मॉड्यूल 2: होम सर्विस बिजनेस</strong><br>› क्लाइंट कैसे ढूंढें<br>› प्राइसिंग: ₹2000-₹5000</div>
+<div class="module"><strong>🛡️ मॉड्यूल 3: सेफ्टी और बाउंड्रीज़</strong><br>› महिलाओं के घर सेफली जाएं<br>› प्रोफेशनल बिहेवियर</div>
+<div class="module"><strong>🔄 मॉड्यूल 4: क्लाइंट रिटेंशन</strong><br>› रेगुलर क्लाइंट्स कैसे बनाएं<br>› रेफरल सिस्टम</div>
+<div class="module"><strong>📈 मॉड्यूल 5: स्केलिंग रोडमैप</strong><br>› 0 से ₹30k (30 दिन)<br>› ₹30k से ₹60k+ (2-3 महीने)</div>
+
+<h3>🎁 BONUSES</h3>
+<div class="bonus"><strong>💬 बोनस 1: कम्प्लीट कम्युनिकेशन पैक</strong><br>› 20+ व्हाट्सऐप टेम्पलेट्स (हिंदी + इंग्लिश)<br>› फोन कॉल स्क्रिप्ट्स<br>› प्रोफेशनल इंट्रोडक्शन<br><strong>VALUE: ₹599</strong></div>
+<div class="bonus"><strong>📊 बोनस 2: बिजनेस ग्रोथ ट्रैकर</strong><br>› डेली क्लाइंट ट्रैकिंग शीट<br>› मंथली इनकम कैलकुलेटर<br>› एक्सपेंस मैनेजमेंट टेम्पलेट<br>› ग्रोथ एनालिसिस चार्ट<br><strong>VALUE: ₹299</strong></div>
+<div class="bonus"><strong>🎯 बोनस 3: क्लाइंट चेकलिस्ट</strong><br>› 50+ लोकल मार्केटिंग आइडियाज<br>› बिल्डिंग अप्रोच स्ट्रेटेजी<br>› ऑनलाइन लिस्टिंग गाइड (Justdial, Sulekha)<br>› रेफरल प्रोग्राम सेटअप<br><strong>VALUE: ₹599</strong></div>
+<div class="bonus"><strong>💎 बोनस 4: प्रीमियम सर्विस अपग्रेड गाइड</strong><br>› ऐड-ऑन सर्विसेज़ (aromatherapy, hot stone)<br>› प्रीमियम पैकेज डिज़ाइन<br>› VIP क्लाइंट हैंडलिंग<br>› ₹2,000+ चार्ज करने के सीक्रेट्स<br><strong>VALUE: ₹899</strong></div>
+<div class="bonus"><strong>👨‍👩‍👧‍👦 बोनस 5: लाइफटाइम कम्युनिटी सपोर्ट</strong><br>› प्राइवेट व्हाट्सऐप ग्रुप<br>› वीकली ट्रेनिंग सेशन्स<br>› मेंबर्स-ओनली टिप्स<br>› नेटवर्किंग ऑपर्च्युनिटीज़<br><strong>VALUE: ₹1,499</strong></div>
+
+<div class="price-box">
+<p><strong>अगर 30 दिनों में पहला client नहीं मिला, तो FULL ₹199 refund। 💰</strong></p>
+<span class="price-now">₹199</span><span class="price-old">₹1999</span><br><span class="off-badge">90% off</span>
+<p class="meta-line">📄 4 PDFs | 📄 150+ Pages | 🌐 English / हिंदी | ⭐⭐⭐⭐⭐ 40,210+</p>
+<!-- BUY LINK PLACEHOLDER - user will provide link later -->
+<a class="buy-btn" href="#" data-buy-link="REPLACE_BUY_LINK">BUY NOW — ₹199 में लो</a>
+</div>
+</section>
+
+<section class="fade">
+<h2>तुम्हारे पास 2 Options हैं...</h2>
+<div class="two-col">
+<div class="card pain-card">
+<h3>❌ WITHOUT This Guide</h3>
+<ul>
+<li>₹10k-₹15k job में फंसे</li>
+<li>Boss की सुनते रहो</li>
+<li>Fixed timings, कोई freedom नहीं</li>
+<li>Boring routine, कोई मज़ा नहीं</li>
+<li>No growth, कोई future नहीं</li>
+<li>घर में tension</li>
+</ul>
+</div>
+<div class="card" style="border-left:5px solid #00a651">
+<h3>✅ WITH This Guide</h3>
+<ul>
+<li>₹40k-₹60k महीने की कमाई</li>
+<li>अपने boss खुद</li>
+<li>Full Freedom, मन करे तब काम करो</li>
+<li>Daily अलग लेडीज से मिलना, फुल मज़ा</li>
+<li>Full growth, कमाने की कोई लिमिट नहीं</li>
+<li>घर में respect</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="fade">
+<h2>6 महीने बाद:</h2>
+<img src="https://lpstudio-in.github.io/go/indexss_files/ChatGPT-Image-Feb-3-2026-02_54_28-PM-1024x683.webp" alt="Aarthik swatantrata">
+<h3>💰 आर्थिक स्वतंत्रता</h3>
+<p>अब पैसों की चिंता नहीं — महीने में ₹40k-₹60k, बचत भी हो रही है</p>
+<img src="https://lpstudio-in.github.io/go/indexss_files/ChatGPT-Image-Feb-3-2026-02_57_57-PM-1024x683.webp" alt="Parivar me samman">
+<h3>👨‍👩‍👦 परिवार में सम्मान</h3>
+<p>पिताजी को गर्व है तुम पर, माँ खुश रहती हैं, रिश्तेदार तारीफ करते हैं</p>
+<img src="https://lpstudio-in.github.io/go/indexss_files/ChatGPT-Image-Feb-3-2026-03_00_20-PM-1024x683.webp" alt="Samay ki azadi">
+<h3>⏰ समय की आजादी</h3>
+<p>सुबह 7 बजे उठने की जरूरत नहीं, वीकेंड में ज्यादा कमाई, परिवार के साथ समय</p>
+<img src="https://lpstudio-in.github.io/go/indexss_files/ChatGPT-Image-Feb-3-2026-03_04_17-PM-1024x683.webp" alt="Behtar jeevan">
+<h3>🎉 बेहतर जीवन</h3>
+<p>दोस्तों के साथ घूम सकते हो, पार्टियों में जा सकते हो, बिंदास जिंदगी जियो</p>
+<p class="center"><strong>CHOICE तुम्हारी है।</strong></p>
+</section>
+
+<section class="fade">
+<h2>Why choose us..?</h2>
+<img src="https://lpstudio-in.github.io/go/indexss_files/ChatGPT-Image-Feb-3-2026-04_24_48-PM.webp" alt="Coach">
+<h3 class="center">डॉ. मनीष श्रीवास्तव</h3>
+<p class="center">मसाज व्यवसाय कोच | वेलनेस एक्सपर्ट | बेस्टसेलिंग लेखक</p>
+<p>डॉ. मुनिश शर्मा वेलनेस और मसाज इंडस्ट्री में एक जाना-माना नाम हैं। अब तक 50,000+ स्टूडेंट्स उनके Step-by-Step सिस्टम को सीखकर अपना मसाज बिज़नेस शुरू कर चुके हैं। इनमें से कई स्टूडेंट्स ने बिलकुल शून्य अनुभव और बहुत कम निवेश से शुरू करके ₹1 करोड़ तक का टर्नओवर हासिल किया है।</p>
+</section>
+
+<section class="fade">
+<div class="card" style="text-align:center;border:2px solid #ff2d55">
+<h3>⚠️ Price बढ़ने वाली है — अभी ₹199 में है। जल्द ही ₹499 हो जाएगी।</h3>
+<p><strong>86/100 SOLD</strong></p>
+<div class="sold-bar"><div class="sold-fill"></div></div>
+<h3>🎉 Start Your Ladies Massage Business – Special Launch Price</h3>
+<p>✔ 100 copies के बाद: Price → <strong>₹499</strong><br>
+✔ अभी join करो = <strong>₹199</strong> (Lifetime) — बाद में = <strong>₹499</strong> pay करना पड़ेगा<br>
+✔ अगर 30 दिनों में पहला client नहीं मिला, तो FULL <strong>₹199 refund</strong>। 💰</p>
+<div class="countdown" id="countdown">
+<div><b id="cd-h">03</b>Hours</div>
+<div><b id="cd-m">25</b>Minutes</div>
+<div><b id="cd-s">03</b>Seconds</div>
+</div>
+<div class="price-box">
+<span class="price-now">₹199</span><span class="price-old">₹1999</span><br><span class="off-badge">90% off</span>
+<p class="meta-line">📄 4 PDFs | 📄 150+ Pages | 🌐 English / हिंदी | ⭐⭐⭐⭐⭐ 40,210+</p>
+<!-- BUY LINK PLACEHOLDER - user will provide link later -->
+<a class="buy-btn" href="#" data-buy-link="REPLACE_BUY_LINK">BUY NOW — ₹199 🔥</a>
+</div>
+</div>
+</section>
+
+<section class="faq fade">
+<h2>❓ Frequently Asked Questions</h2>
+<details><summary>1️⃣ यह मसाज बिजनेस क्या है और इसमें क्या सिखाया जाता है?</summary><p>हमारी E-Book गाइड में आपको मसाज बिजनेस शुरू करने से लेकर प्रोफेशनल तरीके से काम करने तक की पूरी जानकारी दी जाती है, जिससे आप आसानी से कमाई शुरू कर सकते हैं।</p></details>
+<details><summary>2️⃣ क्या इस गाइड से सच में कमाई की जा सकती है?</summary><p>हाँ, सही तरीके अपनाने पर बहुत से लोग रोज़ ₹4,000 से ₹5,000 तक कमा रहे हैं। यह गाइड आपको वही proven तरीके सिखाती है।</p></details>
+<details><summary>3️⃣ क्या यह बिजनेस पूरी तरह लीगल और सुरक्षित है?</summary><p>बिल्कुल। गाइड में आपको सुरक्षित, प्रोफेशनल और लीगल तरीके से काम करने की पूरी जानकारी दी गई है।</p></details>
+<details><summary>4️⃣ मसाज बिजनेस शुरू करने के लिए कितना निवेश जरूरी है?</summary><p>आप बहुत कम खर्च में शुरुआत कर सकते हैं। गाइड में low investment से बिजनेस शुरू करने के practical tips दिए गए हैं।</p></details>
+<details><summary>5️⃣ मुझे E-Book कब और कैसे मिलेगी?</summary><p>पेमेंट के तुरंत बाद आपको E-Book का instant download link मिल जाएगा, जिसे आप मोबाइल या लैपटॉप पर पढ़ सकते हैं।</p></details>
+</section>
+
+<section class="fade center">
+<h2>Get your copy now!</h2>
+<p><strong>57,122+ People have already purchased theirs.</strong></p>
+<h3>📘 Ladies Massage Guide E-Book</h3>
+<p>Helping you learn professional massage skills and build a better income.</p>
+<p>🔒 100% Secure Payment &nbsp; 📥 Instant Digital Access &nbsp; 📱 Mobile Friendly E-Book</p>
+<!-- BUY LINK PLACEHOLDER - user will provide link later -->
+<a class="buy-btn" href="#" data-buy-link="REPLACE_BUY_LINK">Get Now — ₹199 में लो</a>
+<p>📞 Support<br>For any help or questions, contact us at:</p>
+<p class="small">© 2026 All Rights Reserved | Ladies Massage Guide E-Book</p>
+<p><span class="price-now">₹199</span> <span class="price-old">₹1999</span> <span class="off-badge">90% off</span></p>
+</section>
+
+</div><!-- /wrap -->
+
+<div class="sticky-bar">
+<div class="p">₹199 <s>₹1999</s><br><span style="font-size:12px;color:#666">90% OFF • Limited</span></div>
+<!-- BUY LINK PLACEHOLDER - user will provide link later -->
+<a class="buy-btn small" href="#" data-buy-link="REPLACE_BUY_LINK">BUY NOW</a>
+</div>
+
+<script>
+// Countdown timer - starts at 03 Hours 25 Minutes 03 Seconds, ticks down
+var totalSeconds = 3*3600 + 25*60 + 3;
+function pad(n){ return String(n).padStart(2,'0'); }
+function tick(){
+  var h = Math.floor(totalSeconds/3600);
+  var m = Math.floor((totalSeconds%3600)/60);
+  var s = totalSeconds%60;
+  var he = document.getElementById('cd-h'), me = document.getElementById('cd-m'), se = document.getElementById('cd-s');
+  if(he) he.textContent = pad(h);
+  if(me) me.textContent = pad(m);
+  if(se) se.textContent = pad(s);
+  if(totalSeconds > 0) totalSeconds--;
+}
+tick();
+setInterval(tick, 1000);
+// Fade-in on scroll
+var io = new IntersectionObserver(function(entries){
+  entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); } });
+},{threshold:0.12});
+document.querySelectorAll('.fade').forEach(function(el){ io.observe(el); });
+// Buy buttons - placeholder, no real redirect yet
+document.querySelectorAll('[data-buy-link="REPLACE_BUY_LINK"]').forEach(function(btn){
+  btn.addEventListener('click', function(ev){
+    ev.preventDefault();
+    alert('Buy link abhi lagaya nahi gaya hai. User link dega tab REPLACE_BUY_LINK badla jayega.');
+  });
+});
+</script>
+</body>
+</html>
