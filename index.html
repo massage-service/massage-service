@@ -59,6 +59,14 @@ li{margin:6px 0}
 @media(min-width:769px){.sticky-bar{max-width:720px;margin:0 auto;left:50%;transform:translateX(-50%);border-radius:14px 14px 0 0}}
 .center{text-align:center}
 .small{font-size:13px;color:#666}
+.vid-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+@media(max-width:520px){.vid-grid{grid-template-columns:1fr}}
+.vid-card{position:relative;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.vid-card video{width:100%;height:auto;display:block;margin:0;border-radius:0}
+.vid-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.vid-play span{width:64px;height:64px;border-radius:50%;background:rgba(255,45,85,.92);color:#fff;font-size:26px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.vid-card.playing .vid-play{display:none}
+.vid-label{text-align:center;font-weight:800;margin:8px 0 0;font-size:14px}
 </style>
 </head>
 <body>
@@ -86,6 +94,20 @@ li{margin:6px 0}
 <p class="meta-line">📄 4 PDFs | 📄 150+ Pages | 🌐 English / हिंदी | 40,210+ ⭐⭐⭐⭐⭐ Reviews</p>
 <a class="buy-btn" href="https://rzp.io/rzp/XTK7CpD5">BUY NOW — ₹199 में लो 🔥</a>
 </div>
+</section>
+
+<section class="fade" id="videos">
+<h2>🎥 देखें — असली मसाज वीडियो</h2>
+<p class="center">किसी भी वीडियो पर क्लिक करो — वो तुरंत चलने लगेगी। 👇</p>
+<div class="vid-grid">
+<div><div class="vid-card"><video preload="metadata" playsinline controls poster="videos/poster1.jpg" src="videos/video1.mp4"></video><div class="vid-play"><span>▶</span></div></div><p class="vid-label">वीडियो 1</p></div>
+<div><div class="vid-card"><video preload="metadata" playsinline controls poster="videos/poster2.jpg" src="videos/video2.mp4"></video><div class="vid-play"><span>▶</span></div></div><p class="vid-label">वीडियो 2</p></div>
+<div><div class="vid-card"><video preload="metadata" playsinline controls poster="videos/poster3.jpg" src="videos/video3.mp4"></video><div class="vid-play"><span>▶</span></div></div><p class="vid-label">वीडियो 3</p></div>
+<div><div class="vid-card"><video preload="metadata" playsinline controls poster="videos/poster4.jpg" src="videos/video4.mp4"></video><div class="vid-play"><span>▶</span></div></div><p class="vid-label">वीडियो 4</p></div>
+<div><div class="vid-card"><video preload="metadata" playsinline controls poster="videos/poster5.jpg" src="videos/video5.mp4"></video><div class="vid-play"><span>▶</span></div></div><p class="vid-label">वीडियो 5</p></div>
+<div><div class="vid-card"><video preload="metadata" playsinline controls poster="videos/poster6.jpg" src="videos/video6.mp4"></video><div class="vid-play"><span>▶</span></div></div><p class="vid-label">वीडियो 6</p></div>
+</div>
+<a class="buy-btn" href="https://rzp.io/rzp/XTK7CpD5">BUY NOW — ₹199 में लो 🔥</a>
 </section>
 
 <section class="fade">
@@ -409,6 +431,15 @@ var io = new IntersectionObserver(function(entries){
   entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); } });
 },{threshold:0.12});
 document.querySelectorAll('.fade').forEach(function(el){ io.observe(el); });
+// Click-to-play videos: one plays at a time, play button hides while playing
+document.querySelectorAll('.vid-card video').forEach(function(v){
+  v.addEventListener('play', function(){
+    document.querySelectorAll('.vid-card video').forEach(function(o){ if(o!==v){ o.pause(); } });
+    v.closest('.vid-card').classList.add('playing');
+  });
+  v.addEventListener('pause', function(){ v.closest('.vid-card').classList.remove('playing'); });
+  v.addEventListener('ended', function(){ v.closest('.vid-card').classList.remove('playing'); });
+});
 </script>
 </body>
 </html>
